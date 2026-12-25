@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ตรวจสภาพรถ | ลูกค้า</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="user.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+    <header class="topbar">
+        <a class="brand" href="#/new">
+            <span class="brand-mark" aria-hidden="true">RT</span>
+            <span class="brand-text"><strong>Fieldnote</strong><small>ตรวจสภาพรถ</small></span>
+        </a>
+        <div class="account" id="account"></div>
+    </header>
+
+    <section class="hero" aria-label="ภาพรวมบริการ">
+        <div class="hero-inner">
+            <div>
+                <p class="eyebrow">ระบบตรวจสภาพรถสำหรับลูกค้า</p>
+                <p class="hero-title">ศูนย์ตรวจสภาพรถ</p>
+                <p class="hero-sub">ส่งข้อมูลและรูปรถ ติดตามสถานะ และดูผลการตรวจได้ในที่เดียว</p>
+            </div>
+            <ol class="workflow" aria-label="ขั้นตอนการตรวจ">
+                <li><span>01</span> ส่งข้อมูล</li>
+                <li><span>02</span> ตรวจสอบ</li>
+                <li><span>03</span> รับผล</li>
+            </ol>
+        </div>
+    </section>
+
+    <nav class="tabs" aria-label="เมนูหลัก">
+        <a href="#/new" data-nav="new">ส่งตรวจใหม่</a>
+        <a href="#/status" data-nav="status">สถานะการตรวจ</a>
+        <a href="#/history" data-nav="history">รายการที่ตรวจแล้ว</a>
+    </nav>
+    <main class="shell" id="main">
+        <ol class="stepper" id="stepper" aria-label="ขั้นตอนการส่งตรวจ" hidden></ol>
+        <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+
+        <!-- เข้าสู่ระบบ -->
+        <section class="view" id="viewLogin" aria-labelledby="loginTitle" hidden>
+            <div class="panel narrow"><div class="panel-inner">
+                <h1 class="panel-title" id="loginTitle" tabindex="-1">เข้าสู่ระบบ</h1>
+                <p class="panel-subtitle" id="loginNotice" role="alert"></p>
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="loginEmail">อีเมล</label>
+                        <input id="loginEmail" name="email" type="email" autocomplete="email" aria-describedby="err-loginEmail">
+                        <p class="field-error" id="err-loginEmail"></p>
+                    </div>
+                    <div class="field">
+                        <label for="loginPassword">รหัสผ่าน</label>
+                        <input id="loginPassword" name="password" type="password" autocomplete="current-password" aria-describedby="err-loginPassword">
+                        <p class="field-error" id="err-loginPassword"></p>
+                    </div>
+                    <p class="form-error" id="loginError" role="alert"></p>
+                    <div class="action-row">
+                        <a href="#/register">สมัครสมาชิก</a>
+                        <button class="primary" type="submit" id="loginSubmit">เข้าสู่ระบบ</button>
+                    </div>
+                </form>
+            </div></div>
+        </section>
+
+        <!-- สมัครสมาชิก -->
+        <section class="view" id="viewRegister" aria-labelledby="registerTitle" hidden>
+            <div class="panel narrow"><div class="panel-inner">
+                <h1 class="panel-title" id="registerTitle" tabindex="-1">สมัครสมาชิก</h1>
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <label for="registerName">ชื่อ-นามสกุล</label>
+                        <input id="registerName" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="err-registerName">
+                        <p class="field-error" id="err-registerName"></p>
+                    </div>
+                    <div class="field">
+                        <label for="registerEmail">อีเมล</label>
+                        <input id="registerEmail" name="email" type="email" autocomplete="email" aria-describedby="err-registerEmail">
+                        <p class="field-error" id="err-registerEmail"></p>
+                    </div>
+                    <div class="field">
+                        <label for="registerPassword">รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label>
+                        <input id="registerPassword" name="password" type="password" autocomplete="new-password" aria-describedby="err-registerPassword">
+                        <p class="field-error" id="err-registerPassword"></p>
+                    </div>
+                    <div class="field">
+                        <label for="registerConfirm">ยืนยันรหัสผ่าน</label>
+                        <input id="registerConfirm" name="confirmPassword" type="password" autocomplete="new-password" aria-describedby="err-registerConfirm">
+                        <p class="field-error" id="err-registerConfirm"></p>
+                    </div>
+                    <p class="form-error" id="registerError" role="alert"></p>
+                    <div class="action-row">
+                        <a href="#/login">มีบัญชีแล้ว? เข้าสู่ระบบ</a>
+                        <button class="primary" type="submit" id="registerSubmit">สมัครสมาชิก</button>
+                    </div>
+                </form>
+            </div></div>
+        </section>
+
+        <!-- 1.1.1 ข้อมูลรถ -->
+        <section class="view" id="viewNew" aria-labelledby="newTitle" hidden>
+            <div class="panel"><div class="panel-inner">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">01 · ข้อมูลรถ</span>
+                        <h1 class="panel-title" id="newTitle" tabindex="-1">ข้อมูลรถ</h1>
+                        <p class="panel-subtitle">กรอกข้อมูลรถที่ต้องการให้ตรวจ</p>
+                    </div>
+                </div>
+                <form id="vehicleForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="brand">ยี่ห้อ</label>
+                            <select id="brand" name="brand" aria-describedby="err-brand"></select>
+                            <p class="field-error" id="err-brand"></p>
+                        </div>
+                        <div class="field">
+                            <label for="model">รุ่น</label>
+                            <select id="model" name="model" aria-describedby="err-model"></select>
+                            <p class="field-error" id="err-model"></p>
+                        </div>
+                        <div class="field">
+                            <label for="color">สี</label>
+                            <input id="color" name="color" type="text" maxlength="30" autocomplete="off" aria-describedby="err-color">
+                            <p class="field-error" id="err-color"></p>
+                        </div>
+                    </div>
+                    <fieldset class="plate">
+                        <legend>ทะเบียนรถ</legend>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="plateLetters">อักษร (เช่น กก หรือ 1กก)</label>
+                                <input id="plateLetters" name="plateLetters" type="text" maxlength="4" autocomplete="off" aria-describedby="err-plateLetters">
+                                <p class="field-error" id="err-plateLetters"></p>
+                            </div>
+                            <div class="field">
+                                <label for="plateNumber">เลข (1-4 หลัก)</label>
+                                <input id="plateNumber" name="plateNumber" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="err-plateNumber">
+                                <p class="field-error" id="err-plateNumber"></p>
+                            </div>
+                            <div class="field">
+                                <label for="province">จังหวัด</label>
+                                <select id="province" name="province" aria-describedby="err-province"></select>
+                                <p class="field-error" id="err-province"></p>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <p class="form-error" id="vehicleError" role="alert"></p>
+                    <div class="action-row">
+                        <span class="helper-copy">ระบบจะบันทึกเป็นฉบับร่างก่อนไปขั้นอัปโหลดรูป</span>
+                        <button class="primary" type="submit" id="vehicleSubmit">บันทึกฉบับร่างและถัดไป</button>
+                    </div>
+                </form>
+            </div></div>
+        </section>
+
+        <!-- 1.1.2 อัปโหลดรูป -->
+        <section class="view" id="viewPhotos" aria-labelledby="photosTitle" hidden>
+            <div class="panel"><div class="panel-inner">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">02 · อัปโหลดรูป</span>
+                        <h1 class="panel-title" id="photosTitle" tabindex="-1">อัปโหลดรูป</h1>
+                        <p class="panel-subtitle" id="photosVehicle"></p>
+                        <p class="panel-subtitle">รองรับ JPG, PNG, HEIC ไม่เกิน 10 MB ต่อไฟล์ ต้องมีรูปครบ 4 มุมหลัก</p>
+                    </div>
+                </div>
+                <p class="notice notice--info" id="photosInfo" hidden></p>
+                <div class="photo-grid" id="photoGrid"></div>
+            </div></div>
+            <div class="panel confirm"><div class="panel-inner">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">03 · ยืนยันและส่ง</span>
+                        <h2 class="panel-title">ยืนยันและส่ง</h2>
+                        <p class="panel-subtitle" id="confirmSummary"></p>
+                    </div>
+                </div>
+                <p class="form-error" id="submitError" role="alert"></p>
+                <div class="action-row">
+                    <a href="#/new">กลับไปแก้ไขข้อมูลรถ</a>
+                    <button class="primary" type="button" id="submitInspection" disabled>ส่งตรวจ</button>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- 1.1.3 รายการสถานะ -->
+        <section class="view" id="viewStatus" aria-labelledby="statusTitle" hidden>
+            <div class="panel"><div class="panel-inner">
+                <div class="panel-heading">
+                    <div>
+                        <h1 class="panel-title" id="statusTitle" tabindex="-1">สถานะการตรวจ</h1>
+                        <p class="panel-subtitle">อัปเดตอัตโนมัติทุก 20 วินาที</p>
+                    </div>
+                    <a class="secondary" href="#/new">ส่งตรวจใหม่</a>
+                </div>
+                <p class="form-error" id="statusError" role="alert"></p>
+                <ul class="job-list" id="jobList"></ul>
+                <p class="empty" id="jobEmpty" hidden>ยังไม่มีงานตรวจที่ส่งแล้ว</p>
+            </div></div>
+        </section>
+
+        <!-- รายการที่ตรวจแล้ว -->
+        <section class="view" id="viewHistory" aria-labelledby="historyTitle" hidden>
+            <div class="panel"><div class="panel-inner">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">ผลการตรวจ</span>
+                        <h1 class="panel-title" id="historyTitle" tabindex="-1">รายการที่ตรวจแล้ว</h1>
+                        <p class="panel-subtitle">งานที่ตรวจสอบเสร็จสิ้น เลือกเพื่อดูผลลัพธ์</p>
+                    </div>
+                </div>
+                <p class="form-error" id="historyError" role="alert"></p>
+                <ul class="job-list" id="historyList"></ul>
+                <p class="empty" id="historyEmpty" hidden>ยังไม่มีงานที่ตรวจเสร็จ</p>
+            </div></div>
+        </section>
+
+        <!-- 1.1.3 รายละเอียด -->
+        <section class="view" id="viewDetail" aria-labelledby="detailTitle" hidden>
+            <div class="panel"><div class="panel-inner">
+                <div class="panel-heading">
+                    <div>
+                        <a id="detailBack" href="#/status">&larr; กลับไปรายการ</a>
+                        <h1 class="panel-title" id="detailTitle" tabindex="-1">รายละเอียดงานตรวจ</h1>
+                        <p class="panel-subtitle" id="detailVehicle"></p>
+                        <p class="panel-subtitle" id="detailSubmitted"></p>
+                    </div>
+                    <span id="detailBadge"></span>
+                </div>
+                <p class="form-error" id="detailError" role="alert"></p>
+                <div class="staff-message" id="staffMessage" hidden>
+                    <h2>ข้อความจากเจ้าหน้าที่</h2>
+                    <p id="staffMessageText"></p>
+                    <a class="primary" id="moreInfoButton" href="#/status" hidden>ส่งข้อมูลเพิ่ม</a>
+                </div>
+                <div class="result" id="resultBox" hidden>
+                    <h2 class="section-title">ผลการตรวจ</h2>
+                    <p class="result-summary" id="resultSummary"></p>
+                    <p class="helper-copy" id="resultDate"></p>
+                    <ul class="finding-list" id="findingList"></ul>
+                </div>
+                <h2 class="section-title">ความคืบหน้า</h2>
+                <ol class="timeline" id="timeline"></ol>
+            </div></div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="logic.js"></script>
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
